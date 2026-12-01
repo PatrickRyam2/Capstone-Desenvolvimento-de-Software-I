@@ -4,3 +4,4 @@ uvicorn
 customtkinter
 requests
 pydantic
+unittest
