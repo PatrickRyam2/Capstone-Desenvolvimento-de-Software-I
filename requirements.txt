@@ -1,7 +1,7 @@
-
-fastapi
+﻿fastapi
 uvicorn
 customtkinter
 requests
 pydantic
 python-sat
+Flask==3.1.3
