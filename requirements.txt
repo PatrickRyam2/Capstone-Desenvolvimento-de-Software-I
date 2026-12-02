@@ -4,4 +4,4 @@ uvicorn
 customtkinter
 requests
 pydantic
-unittest
+python-sat
