@@ -28,7 +28,7 @@ def _load_class_from_file(module_name: str, class_name: str, file_name: str):
 Car = _load_class_from_file("car_form", "Car", "car-form.py")
 Client = _load_class_from_file("form_client", "Client", "form-client.py")
 class BuyVeihicle:
-    def __init__(self, client: Any, car: Any, vendedor: Mapping[str, Any], id: int, buy_date: str, price: float, discount: float):
+    def __init__(self, client: Any, car: Any, vendedor: Mapping[str, Any], id: int, buy_date: str, price: float, discount: float, fiscal_note:bool, date_return:str):
         self.id = id
         self.client = client
         self.car = car
@@ -36,6 +36,8 @@ class BuyVeihicle:
         self.buy_date = buy_date
         self.price=price
         self.discount=discount
+        self.fiscal_note=fiscal_note
+        self.date_return=date_return
 
     def display_info(self):
         print(f"Purchase ID: {self.id}")
@@ -78,7 +80,9 @@ buy_vehicle = BuyVeihicle(
     id=1,
     buy_date="2023-10-01",
     price=25000.0,
-    discount=0.1
+    discount=0.1,
+    fiscal_note=True,
+    date_return="2023-10-15"
 )
 buy_vehicle.display_info()
 
