@@ -1,55 +1,86 @@
 
-import vendedores
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from vendas import VendaVeiculo
+
+app = FastAPI(title="Katchau - Venda de Veículos")
+
+vendas = []
 
 
-def exibir_menu():
-    print("\n" + "=" * 40)
-    print("              PARK FLOW")
-    print("         SISTEMA DE VEÍCULOS")
-    print("=" * 40)
-
-    print("\n1 - Cadastrar vendedor")
-    print("2 - Listar vendedores")
-    print("3 - Cadastrar cliente")
-    print("4 - Cadastrar veículo")
-    print("5 - Compra e venda")
-    print("6 - Aluguel de veículos")
-    print("0 - Sair")
+class VendaRequest(BaseModel):
+    cliente: str
+    veiculo: str
+    placa: str
+    valor: float
+    cupom: str = ""
 
 
-def iniciar_sistema():
-    while True:
-        exibir_menu()
-
-        opcao = input("\nEscolha uma opção: ").strip()
-
-        if opcao == "1":
-            vendedores.cadastrar_vendedor()
-
-        elif opcao == "2":
-            print("\nCarregando vendedores...")
-            vendedores.listar_vendedores()
-            input("\nPressione ENTER para voltar ao menu...")
-
-        elif opcao == "3":
-            print("\nCadastro de clientes em desenvolvimento.")
-
-        elif opcao == "4":
-            print("\nCadastro de veículos em desenvolvimento.")
-
-        elif opcao == "5":
-            print("\nMódulo de compra e venda em desenvolvimento.")
-
-        elif opcao == "6":
-            print("\nMódulo de aluguel em desenvolvimento.")
-
-        elif opcao == "0":
-            print("\nEncerrando o Park Flow...")
-            break
-
-        else:
-            print("\nOpção inválida! Tente novamente.")
+@app.get("/")
+def inicio():
+    return {"mensagem": "API Katchau funcionando!"}
 
 
-if __name__ == "__main__":
-    iniciar_sistema()
+@app.post("/vendas")
+def registrar_venda(dados: VendaRequest):
+
+    if not dados.cliente.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Informe o nome do cliente."
+        )
+
+    if not dados.veiculo.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Informe o modelo do veículo."
+        )
+
+    if not dados.placa.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Informe a placa do veículo."
+        )
+
+    if dados.valor <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="O valor deve ser maior que zero."
+        )
+
+    nova_venda = VendaVeiculo(
+        dados.cliente,
+        dados.veiculo,
+        dados.placa,
+        dados.valor,
+        dados.cupom
+    )
+
+    vendas.append(nova_venda.to_dict())
+
+    return {
+        "mensagem": "Venda registrada com sucesso!",
+        "venda": nova_venda.to_dict()
+    }
+
+
+@app.get("/vendas")
+def listar_vendas():
+    return vendas
+
+
+@app.get("/vendas/{placa}")
+def consultar_venda(placa: str):
+
+    resultado = [
+        venda for venda in vendas
+        if venda["placa"].upper() == placa.upper()
+    ]
+
+    if not resultado:
+        raise HTTPException(
+            status_code=404,
+            detail="Venda não encontrada."
+        )
+
+    return resultado

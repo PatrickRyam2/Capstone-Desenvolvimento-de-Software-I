@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Ford Mustang",
+        "year": 2020,
+        "color": "Red",
+        "price": 35000
+    },
+    {
+        "id": 2,
+        "name": "Chevrolet Camaro",
+        "year": 2019,
+        "color": "Blue",
+        "price": 32000
+    },
+    {
+        "id": 3,
+        "name": "Dodge Charger",
+        "year": 2021,
+        "color": "Black",
+        "price": 40000
+    }
+]

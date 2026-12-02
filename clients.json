@@ -1,0 +1,21 @@
+[
+   {
+       "name": "John Doe",
+       "email": "john.doe@example.com",
+       "phone": "123-456-7890",
+       "address": "123 Main St, Anytown, USA"
+         
+   },
+    {
+         "name": "Jane Smith",
+         "email": "jane.smith@example.com",
+         "phone": "987-654-3210",
+         "address": "456 Oak Ave, Anytown, USA"
+     },
+    {
+         "name": "Alice Johnson",
+         "email": "alice.johnson@example.com",
+         "phone": "555-123-4567",
+         "address": "789 Pine Rd, Anytown, USA"
+     }
+]

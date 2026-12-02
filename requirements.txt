@@ -1,0 +1,7 @@
+
+fastapi
+uvicorn
+customtkinter
+requests
+pydantic
+python-sat
