@@ -19,5 +19,49 @@
         "year": 2021,
         "color": "Black",
         "price": 40000
+    },
+    {
+        "id": 4,
+        "name": "Corolla XEi Toyota",
+        "make": "Corolla XEi",
+        "model": "Toyota",
+        "year": 2020,
+        "price": 125.0,
+        "car_plate": "123FGT67",
+        "color": "preto",
+        "status": true
+    },
+    {
+        "id": 5,
+        "name": "Argo Trekking Fiat",
+        "make": "Argo Trekking",
+        "model": "Fiat",
+        "year": 2021,
+        "price": 105.0,
+        "car_plate": "345GTRSX678",
+        "color": "preto",
+        "status": true
+    },
+    {
+        "id": 6,
+        "name": "Corolla Toyota",
+        "make": "Corolla",
+        "model": "Toyota",
+        "year": 2025,
+        "price": 1200.0,
+        "car_plate": "SXZAQ21890J",
+        "color": "preto",
+        "status": true
+    },
+    {
+        "id": 7,
+        "name": "Corolla Fiat",
+        "make": "Corolla",
+        "model": "Fiat",
+        "year": 2025,
+        "price": 108.0,
+        "car_plate": "DZXCSW9856",
+        "color": "verde",
+        "status": true
     }
 ]
